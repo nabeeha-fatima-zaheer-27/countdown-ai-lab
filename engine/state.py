@@ -45,6 +45,12 @@ class State:
             if self.numbers[i] < self.numbers[j]:
                 i, j = j, i  # larger number goes first
             for op in OPERATORS:
+                                
+                if op in ("*", "/") and self.numbers[j] == 1:
+                    continue  # x * 1 and x / 1 change nothing
                 child = self.apply(i, j, op)
                 if child is not None:
                     yield child
+    def key(self):
+        """States with the same numbers are duplicates, in any order."""
+        return tuple(sorted(self.numbers))

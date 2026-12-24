@@ -28,3 +28,9 @@ def test_original_state_is_unchanged():
     state = State.start([25, 6])
     state.apply(0, 1, "+")
     assert state.numbers == (25, 6)
+def test_multiply_and_divide_by_one_are_pruned():
+    children = list(State.start([5, 1]).successors())
+    assert [c.numbers for c in children] == [(6,), (4,)]
+
+def test_key_ignores_order():
+    assert State.start([3, 25, 6]).key() == State.start([6, 3, 25]).key()
