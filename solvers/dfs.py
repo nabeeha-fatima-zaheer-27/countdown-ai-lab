@@ -3,7 +3,7 @@ import time
 from engine.result import SearchResult
 from engine.state import State
 
-def dfs(numbers, target, max_nodes=200_000, time_limit=10.0):
+def dfs(numbers, target, max_nodes=200_000, time_limit=10.0, max_depth=5):
     start_time = time.perf_counter()
     start = State.start(numbers)
     stack = [start]
@@ -28,7 +28,7 @@ def dfs(numbers, target, max_nodes=200_000, time_limit=10.0):
                 best_value = value
                 best_expression = child.expressions[-1]
                 best_steps = child.steps
-            if child.key() not in visited:
+            if len(child.steps) < max_depth and child.key() not in visited:
                 visited.add(child.key())
                 stack.append(child)
 
